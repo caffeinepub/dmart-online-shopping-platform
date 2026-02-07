@@ -1,0 +1,74 @@
+{
+  "kind": "build_request",
+  "title": "Fix persistent 'Unable to load data' failures by hardening actor initialization, query retries, and catalog recovery",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "text": "Prevent the app from getting stuck in an 'Unable to load data' state by adding robust retry behavior for anonymous browsing data queries (products and categories), including transient network/agent failures immediately after a fresh deploy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "unable to load data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On a fresh load while logged out, the Products page automatically retries fetching categories/products (without requiring manual refresh) and renders products once the backend becomes available.",
+        "On a fresh load while logged out, the Home page automatically retries fetching categories/products and does not remain permanently in an error state when transient failures occur.",
+        "Retry behavior uses React Query retry mechanisms (not infinite loops) and stops after a reasonable number of attempts, falling back to showing a generic English error message and a Retry button."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Extend the existing catalog recovery flow so it is applied consistently across anonymous browsing entry points (at minimum: Home page and Products page) and ensures catalog bootstrapping + refetch happens before showing a persistent error UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "unable to load data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If initial categories/products queries fail on Home or Products, the app attempts catalog recovery (calling bootstrapCatalog and then refetching categories/products) before showing an error alert.",
+        "If recovery succeeds, the error state clears automatically and the UI renders categories/products without user action.",
+        "If recovery fails after the configured maximum attempts, the UI shows a generic English error message (no raw technical exception text) and provides a Retry action that re-attempts recovery + refetch."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Add a lightweight backend query API that allows the frontend to detect whether the catalog is empty and/or already bootstrapped, and use it in frontend recovery logic to make retries smarter (e.g., trigger bootstrap only when the catalog is empty).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "unable to load data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a public query method that returns catalog counts/status (e.g., number of categories and products).",
+        "Frontend uses the catalog status API during recovery to decide whether to call bootstrapCatalog and to improve troubleshooting without exposing technical errors to end users.",
+        "Anonymous browsing still works without Internet Identity: categories/products can be loaded and displayed without signing in."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other paths listed as immutable in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text; error UI must remain generic and must not expose raw technical exception strings."
+  ],
+  "nonGoals": [
+    "Adding new product features unrelated to fixing data loading (e.g., payments, recommendations, real-time updates).",
+    "Introducing external databases or third-party authentication providers beyond Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 17,
+  "summary": "Build an online shopping/e-commerce platform for a DMart store (Flipkart-like shopping website).",
+  "architectural_notes": [],
+  "known_issues": [
+    "Products page/listing is failing to load (products not showing) and shows an error.",
+    "User reports the app is still unable to load data after the latest deploy (data fetching/loading failure persists)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-customer-facing-e-commerce-web-app-for-a-dmart-store-that-supports-browsing-a-product-catalog-by-category-searching-products-viewing-product-details-adding-removing-items-in-a-cart-and-placing-an-order-no-real-payment-processing",
+      "title": "Create a customer-facing e-commerce web app for a DMart store that supports browsing a product catalog by category, searching products, viewing product details, adding/removing items in a cart, and placing an order (no real payment processing).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-internet-identity-sign-in-on-the-frontend-and-require-authentication-to-place-an-order-and-view-order-history-browsing-products-should-work-without-signing-in",
+      "title": "Add Internet Identity sign-in on the frontend and require authentication to place an order and view order history; browsing products should work without signing in.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-main-frontend-pages-and-navigation-home-featured-categories-products-listing-search-category-filter-product-details-cart-checkout-review-place-order-and-my-orders",
+      "title": "Build the main frontend pages and navigation: Home (featured/categories), Products (listing + search + category filter), Product Details, Cart, Checkout (review + place order), and My Orders.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-react-query-for-data-fetching-caching-for-products-categories-cart-and-orders-ensure-loading-empty-and-error-states-are-implemented-for-each-page",
+      "title": "Use React Query for data fetching/caching for products, categories, cart, and orders; ensure loading, empty, and error states are implemented for each page.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-modern-retail-grocery-visual-theme-not-blue-purple-with-consistent-typography-spacing-and-component-styling-across-all-pages-using-tailwind-shadcn-components",
+      "title": "Apply a coherent, modern retail/grocery visual theme (not blue/purple) with consistent typography, spacing, and component styling across all pages using Tailwind + shadcn components.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-images-logo-and-hero-banner-to-the-frontend-and-use-them-in-the-ui-from-frontend-public-assets-generated-do-not-serve-images-from-the-backend",
+      "title": "Add static generated images (logo and hero/banner) to the frontend and use them in the UI from frontend/public/assets/generated (do not serve images from the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-frontend-handles-the-seeded-catalog-correctly-end-to-end-after-deployment-home-shows-categories-and-featured-products-products-listing-and-search-work-and-product-details-renders-without-errors-for-seeded-items",
+      "title": "Ensure the frontend handles the seeded catalog correctly end-to-end after deployment: Home shows categories and featured products, Products listing and search work, and Product Details renders without errors for seeded items.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-catalog-bootstrapping-so-the-app-attempts-to-seed-the-catalog-on-initial-load-even-when-the-user-is-not-logged-in-anonymous-browsing-and-does-not-depend-on-an-authenticated-internet-identity-session-to-perform-the-one-time-seeding",
+      "title": "Update frontend catalog bootstrapping so the app attempts to seed the catalog on initial load even when the user is not logged in (anonymous browsing), and does not depend on an authenticated Internet Identity session to perform the one-time seeding.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-ai-generated-images-for-all-seeded-products-and-ensure-these-images-render-not-placeholders-across-the-products-listing-product-details-page-cart-page-and-checkout-page",
+      "title": "Add AI-generated images for all seeded products and ensure these images render (not placeholders) across the Products listing, Product Details page, Cart page, and Checkout page.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-founder-name-himesh-dhnanjay-nikam-to-the-site-footer-as-a-visible-attribution-line-in-english",
+      "title": "Add the founder name \"Himesh Dhnanjay Nikam\" to the site footer as a visible attribution line in English.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-product-pricing-is-presented-as-mrp-maximum-retail-price-in-all-user-facing-price-displays-including-product-cards-product-details-cart-checkout-and-order-details",
+      "title": "Ensure product pricing is presented as MRP (Maximum Retail Price) in all user-facing price displays, including product cards, product details, cart, checkout, and order details.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-products-listing-page-so-products-load-successfully-and-the-page-does-not-display-an-error-state-during-normal-anonymous-browsing-including-immediately-after-a-fresh-deploy-if-a-transient-failure-happens-e-g-actor-not-ready-catalog-not-yet-bootstrapped-the-ui-must-automatically-recover-by-retrying-and-or-re-triggering-catalog-bootstrapping-and-then-refetching-products-and-categories",
+      "title": "Fix the Products listing page so products load successfully and the page does not display an error state during normal anonymous browsing (including immediately after a fresh deploy). If a transient failure happens (e.g., actor not ready, catalog not yet bootstrapped), the UI must automatically recover by retrying and/or re-triggering catalog bootstrapping and then refetching products and categories.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-shared-query-error-ui-for-product-browsing-so-user-facing-error-text-is-generic-and-helpful-english-and-does-not-expose-raw-technical-error-strings-from-thrown-exceptions-for-product-catalog-fetching",
+      "title": "Update the shared query error UI for product browsing so user-facing error text is generic and helpful (English), and does not expose raw technical error strings from thrown exceptions for product/catalog fetching.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prevent-the-app-from-getting-stuck-in-an-unable-to-load-data-state-by-adding-robust-retry-behavior-for-anonymous-browsing-data-queries-products-and-categories-including-transient-network-agent-failures-immediately-after-a-fresh-deploy",
+      "title": "Prevent the app from getting stuck in an 'Unable to load data' state by adding robust retry behavior for anonymous browsing data queries (products and categories), including transient network/agent failures immediately after a fresh deploy.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-existing-catalog-recovery-flow-so-it-is-applied-consistently-across-anonymous-browsing-entry-points-at-minimum-home-page-and-products-page-and-ensures-catalog-bootstrapping-refetch-happens-before-showing-a-persistent-error-ui",
+      "title": "Extend the existing catalog recovery flow so it is applied consistently across anonymous browsing entry points (at minimum: Home page and Products page) and ensures catalog bootstrapping + refetch happens before showing a persistent error UI.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-lightweight-backend-query-api-that-allows-the-frontend-to-detect-whether-the-catalog-is-empty-and-or-already-bootstrapped-and-use-it-in-frontend-recovery-logic-to-make-retries-smarter-e-g-trigger-bootstrap-only-when-the-catalog-is-empty",
+      "title": "Add a lightweight backend query API that allows the frontend to detect whether the catalog is empty and/or already bootstrapped, and use it in frontend recovery logic to make retries smarter (e.g., trigger bootstrap only when the catalog is empty).",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a Flipkart-like e-commerce website for a DMart store (online shopping platform).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement backend data models and APIs in the single Motoko actor for: products, categories, carts, and orders, including stable persistence so data survives canister upgrades.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Fix backend Motoko compilation/runtime issues in backend/main.mo so the canister builds and deploys successfully (a draft is created) without requiring any additional user input.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Update the backend catalog seeding so that products are actually added for end users: allow `bootstrapCatalog()` to run when the catalog is empty without requiring the caller to be an admin (it must remain idempotent and must do nothing if any categories/products already exist).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add AI-generated images for all products and display them in the product catalog/listing and product details pages.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add founder name \"Himesh Dhnanjay Nikam\" to the site (e.g., in footer/about/branding area).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Ensure product pricing displays the MRP for each product (use MRP as the primary shown price).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "DMart Online Shopping Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

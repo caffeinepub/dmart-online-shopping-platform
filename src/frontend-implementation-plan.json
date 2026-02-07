@@ -1,0 +1,105 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Harden anonymous catalog loading with React Query retries and smarter catalog recovery",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "summary": "Add robust, bounded React Query retry behavior for anonymous categories/products queries and actor initialization to avoid permanent 'Unable to load data' after fresh deploys.",
+      "acceptanceCriteria": [
+        "On a fresh load while logged out, the Products page automatically retries fetching categories/products (without requiring manual refresh) and renders products once the backend becomes available.",
+        "On a fresh load while logged out, the Home page automatically retries fetching categories/products and does not remain permanently in an error state when transient failures occur.",
+        "Retry behavior uses React Query retry mechanisms (not infinite loops) and stops after a reasonable number of attempts, falling back to showing a generic English error message and a Retry button."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Harden anonymous actor creation by enabling bounded React Query retries with backoff for transient agent/network failures right after deploy; keep failures surfaced as generic errors to callers (no raw error strings in UI)."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useCategories.ts",
+          "operation": "modify",
+          "description": "Configure React Query retry/retryDelay for anonymous getAllCategories (bounded attempts, backoff, and no infinite loops) so transient failures recover automatically without manual refresh."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useProducts.ts",
+          "operation": "modify",
+          "description": "Configure React Query retry/retryDelay for anonymous product queries (getAllProducts/search/getProductsByCategory) with bounded attempts and sensible backoff so transient failures recover automatically without manual refresh."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure Home page uses the query retry behavior effectively: pass explicit generic English errorMessage values into QueryState for categories/products and wire Retry to refetch (without exposing technical exception text)."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Align Products page to rely on React Query retries for transient failures (and keep error UI generic); ensure Retry continues to work without requiring full page refresh."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Apply catalog recovery consistently to anonymous browsing entry points (Home + Products) so recovery runs before showing persistent error UI, including a user Retry action that re-attempts recovery + refetch.",
+      "acceptanceCriteria": [
+        "If initial categories/products queries fail on Home or Products, the app attempts catalog recovery (calling bootstrapCatalog and then refetching categories/products) before showing an error alert.",
+        "If recovery succeeds, the error state clears automatically and the UI renders categories/products without user action.",
+        "If recovery fails after the configured maximum attempts, the UI shows a generic English error message (no raw technical exception text) and provides a Retry action that re-attempts recovery + refetch."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCatalogRecovery.ts",
+          "operation": "modify",
+          "description": "Extend recovery orchestration so it can be used uniformly by multiple pages/queries: run bounded recovery attempts, refetch both categories and products, and expose a single Retry action that re-attempts recovery + refetch while keeping user-facing messaging generic."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Integrate useCatalogRecovery into Home page for both categories and products: auto-attempt recovery on initial query failures and keep the page from getting stuck in an error state; only show persistent error UI after recovery attempts are exhausted, with a Retry action that triggers recovery + refetch."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure Products page recovery covers both categories and the active products query (all/search/category): attempt recovery before showing persistent error UI; ensure the Retry button triggers recovery + refetch for both categories and products."
+        },
+        {
+          "path": "frontend/src/components/QueryState.tsx",
+          "operation": "modify",
+          "description": "Ensure QueryState continues to present only generic English error text (never raw exception strings) and supports the recovery-driven Retry flow consistently across pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Use the catalog status query API in frontend recovery to make retries smarter (bootstrap only when catalog is empty) while preserving anonymous browsing without Internet Identity.",
+      "acceptanceCriteria": [
+        "Backend exposes a public query method that returns catalog counts/status (e.g., number of categories and products).",
+        "Frontend uses the catalog status API during recovery to decide whether to call bootstrapCatalog and to improve troubleshooting without exposing technical errors to end users.",
+        "Anonymous browsing still works without Internet Identity: categories/products can be loaded and displayed without signing in."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/queries/useCatalogStatus.ts",
+          "operation": "create",
+          "description": "Add a dedicated React Query hook to read the catalog status via the existing backend actor method (isBootstrapped) with bounded retry/backoff suitable for anonymous browsing."
+        },
+        {
+          "path": "frontend/src/hooks/useCatalogRecovery.ts",
+          "operation": "modify",
+          "description": "Incorporate catalog status checks into recovery: query status first and call bootstrapCatalog only when status indicates catalog is empty; otherwise prefer invalidation/refetch. Keep attempt limits bounded and avoid exposing technical error details in any returned state."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update Home page recovery usage to leverage smarter status-aware recovery (bootstrap only when needed) while keeping anonymous browsing functional and the error UI generic."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Update Products page recovery usage to leverage status-aware recovery (bootstrap only when needed) and ensure anonymous browsing continues to load categories/products without sign-in."
+        }
+      ]
+    }
+  ]
+}

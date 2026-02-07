@@ -1,0 +1,87 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T11:11:20.381Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-19",
+        "summary": "Prevent the app from getting stuck in an 'Unable to load data' state by adding robust retry behavior for anonymous browsing data queries (products and categories), including transient network/agent failures immediately after a fresh deploy.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useActor.ts",
+          "frontend/src/hooks/queries/useCategories.ts",
+          "frontend/src/hooks/queries/useProducts.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/queries/useCategories.ts",
+          "frontend/src/hooks/queries/useProducts.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Extend the existing catalog recovery flow so it is applied consistently across anonymous browsing entry points (at minimum: Home page and Products page) and ensures catalog bootstrapping + refetch happens before showing a persistent error UI.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useCatalogRecovery.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx",
+          "frontend/src/components/QueryState.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useCatalogRecovery.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Add a lightweight backend query API that allows the frontend to detect whether the catalog is empty and/or already bootstrapped, and use it in frontend recovery logic to make retries smarter (e.g., trigger bootstrap only when the catalog is empty).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/queries/useCatalogStatus.ts",
+          "frontend/src/hooks/useCatalogRecovery.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/queries/useCatalogStatus.ts",
+          "frontend/src/hooks/useCatalogRecovery.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ProductsPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/queries/useCatalogStatus.ts",
+    "frontend/src/hooks/queries/useCategories.ts",
+    "frontend/src/hooks/queries/useProducts.ts",
+    "frontend/src/hooks/useCatalogRecovery.ts",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProductsPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

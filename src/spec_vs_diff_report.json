@@ -1,0 +1,38 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T11:11:20.378Z",
+  "summary": "Most requested hardening is implemented: React Query bounded retries were added for anonymous product/category queries; a catalog status query API was added on the backend and consumed by a new frontend hook; Home and Products pages now attempt a status-aware recovery flow (optionally bootstrapping the catalog and invalidating/refetching queries) and expose a manual retry path. One notable unrequested backend behavior (trapping on inconsistent status) was introduced, and it’s not fully verifiable from the truncated diffs that the persistent error UI is always delayed until recovery attempts are exhausted.",
+  "missing_requirements": [
+    {
+      "id": "REQ-20",
+      "requirement": "Ensure catalog bootstrapping + refetch happens before showing a persistent error UI on Home and Products, and that if recovery fails after max attempts a generic English error plus a Retry action is shown.",
+      "reason": "HomePage.tsx and ProductsPage.tsx include auto-recovery effects and manual retry handlers, but the diff snippets are truncated before the actual error UI/render branches. It is not verifiable from the provided diff summary that the pages always suppress/avoid a persistent 'Unable to load data' error until recovery attempts have been tried/exhausted, nor that the final fallback error is the required generic English message with a Retry action that re-attempts recovery+refetch.",
+      "evidence": [
+        "frontend/src/pages/HomePage.tsx (truncated before error UI)",
+        "frontend/src/pages/ProductsPage.tsx (truncated before error UI)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend catalog status query traps on inconsistent state (categories != products), which can cause avoidable query failures and was not requested as part of the lightweight status API.",
+      "reason": "REQ-21 asks for a lightweight query method returning catalog counts/status; it does not request introducing Runtime.trap behavior that can turn a status check into a hard failure.",
+      "evidence": [
+        "backend/main.mo (isBootstrapped uses Runtime.trap on inconsistency)"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/queries/useCatalogStatus.ts",
+    "frontend/src/hooks/queries/useCategories.ts",
+    "frontend/src/hooks/queries/useProducts.ts",
+    "frontend/src/hooks/useCatalogRecovery.ts",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProductsPage.tsx",
+    "project_state.json"
+  ]
+}

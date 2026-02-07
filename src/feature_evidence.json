@@ -1,0 +1,70 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-prevent-the-app-from-getting-stuck-in-an-unable-to-load-data-state-by-adding-robust-retry-behavior-for-anonymous-browsing-data-queries-products-and-categories-including-transient-network-agent-failures-immediately-after-a-fresh-deploy",
+      "featureTitle": "Prevent the app from getting stuck in an 'Unable to load data' state by adding robust retry behavior for anonymous browsing data queries (products and categories), including transient network/agent failures immediately after a fresh deploy.",
+      "files": [
+        "frontend/src/hooks/queries/useCategories.ts",
+        "frontend/src/hooks/queries/useProducts.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-the-existing-catalog-recovery-flow-so-it-is-applied-consistently-across-anonymous-browsing-entry-points-at-minimum-home-page-and-products-page-and-ensures-catalog-bootstrapping-refetch-happens-before-showing-a-persistent-error-ui",
+      "featureTitle": "Extend the existing catalog recovery flow so it is applied consistently across anonymous browsing entry points (at minimum: Home page and Products page) and ensures catalog bootstrapping + refetch happens before showing a persistent error UI.",
+      "files": [
+        "frontend/src/hooks/useCatalogRecovery.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-lightweight-backend-query-api-that-allows-the-frontend-to-detect-whether-the-catalog-is-empty-and-or-already-bootstrapped-and-use-it-in-frontend-recovery-logic-to-make-retries-smarter-e-g-trigger-bootstrap-only-when-the-catalog-is-empty",
+      "featureTitle": "Add a lightweight backend query API that allows the frontend to detect whether the catalog is empty and/or already bootstrapped, and use it in frontend recovery logic to make retries smarter (e.g., trigger bootstrap only when the catalog is empty).",
+      "files": [
+        "frontend/src/hooks/queries/useCatalogStatus.ts",
+        "frontend/src/hooks/useCatalogRecovery.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
